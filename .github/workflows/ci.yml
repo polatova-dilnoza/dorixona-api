@@ -83,7 +83,7 @@ jobs:
             type=sha,format=short,prefix=
             type=semver,pattern={{version}}
             type=raw,value=latest,enable={{is_default_branch}}
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - name: Image ni yig'ish (hali yuklamasdan)
         uses: docker/build-push-action@v7
         with:
