@@ -105,7 +105,7 @@ jobs:
           sleep 3
           docker exec t python -c "import app.main as m; print('import ok, versiya', m.VERSIYA)"
           docker inspect -f '{{.Config.User}}' t | grep -qx dorixona && echo "root emas: ok"
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         if: github.event_name != 'pull_request'
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
       - name: GHCR ga yuklash
