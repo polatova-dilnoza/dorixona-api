@@ -1,7 +1,12 @@
 FROM python:3.13-slim
 WORKDIR /srv
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && useradd -r -u 1008 dorixona
+# Tizim paketlari xavfsizlik yangilanishlari; ilova o'rnatilgach pip/setuptools o'chiriladi:
+# ishlab chiqarish image'ida paket o'rnatuvchi kerak emas (Trivy topgan urllib3/msgpack zaifliklari pip ichida edi)
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/* \
+ && pip install --no-cache-dir -r requirements.txt \
+ && pip uninstall -y pip setuptools wheel \
+ && useradd -r -u 1008 dorixona
 COPY app ./app
 USER dorixona
 ARG VERSIYA=dev
