@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS dorilar (
+  id SERIAL PRIMARY KEY,
+  nomi TEXT NOT NULL,
+  guruh TEXT NOT NULL,
+  tannarx INTEGER NOT NULL CHECK (tannarx > 0),
+  qoldiq INTEGER NOT NULL CHECK (qoldiq >= 0)
+);
+CREATE TABLE IF NOT EXISTS sotuvlar (
+  id SERIAL PRIMARY KEY,
+  dori_id INTEGER REFERENCES dorilar(id),
+  soni INTEGER NOT NULL,
+  summa INTEGER NOT NULL,
+  vaqt TIMESTAMPTZ DEFAULT now()
+);
